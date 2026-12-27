@@ -1,0 +1,826 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PawBridge — Pet Adoption Listing Portal</title>
+  <meta name="description" content="Publish pet profiles, filter rescue listings, submit adoption requests, and track application status in real time with PawBridge." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23162621'/%3E%3Cpath d='M16 24.5c-4.5-2.6-8-5.9-8-10a4.3 4.3 0 0 1 7.6-2.7l.4.5.4-.5A4.3 4.3 0 0 1 24 14.5c0 4.1-3.5 7.4-8 10Z' fill='%23E8764A'/%3E%3C/svg%3E" />
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <!-- Top Navigation -->
+  <header class="site-header" id="siteHeader">
+    <div class="container header-inner">
+      <button type="button" class="brand" data-nav="adopt" aria-label="PawBridge Home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 28 28" width="24" height="24" fill="none">
+            <circle cx="8.5" cy="9.5" r="2.2" fill="currentColor" />
+            <circle cx="14" cy="7.2" r="2.3" fill="currentColor" />
+            <circle cx="19.5" cy="9.5" r="2.2" fill="currentColor" />
+            <path d="M14 22.8c-4.2-2.4-7.2-5.1-7.2-8.1 0-1.9 1.4-3.3 3.2-3.3 1.2 0 2.3.6 3.1 1.6l.9 1.1.9-1.1c.8-1 1.9-1.6 3.1-1.6 1.8 0 3.2 1.4 3.2 3.3 0 3-3 5.7-7.2 8.1Z" fill="#E8764A" />
+          </svg>
+        </span>
+        <span class="brand-text">
+          <span class="brand-name">PawBridge</span>
+          <span class="brand-tag">Adoption Portal</span>
+        </span>
+      </button>
+
+      <nav class="primary-nav" aria-label="Main navigation" id="primaryNav">
+        <button type="button" class="nav-btn is-active" data-nav="adopt">
+          <svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9.5L10 3l7 6.5V17a1 1 0 0 1-1 1h-4v-5H8v5H4a1 1 0 0 1-1-1V9.5Z"/></svg>
+          <span>Adopt</span>
+        </button>
+        <button type="button" class="nav-btn" data-nav="publish">
+          <svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="10" r="7.5"/><path d="M10 6.8v6.4M6.8 10h6.4"/></svg>
+          <span>Publish Pet</span>
+        </button>
+        <button type="button" class="nav-btn" data-nav="track">
+          <svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 10h3l2-4.5 3 9 2-4.5h3"/></svg>
+          <span>Track Request</span>
+        </button>
+        <button type="button" class="nav-btn" data-nav="shelter">
+          <svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="6" height="6" rx="1.2"/><rect x="11" y="3" width="6" height="4" rx="1.2"/><rect x="11" y="9" width="6" height="8" rx="1.2"/><rect x="3" y="11" width="6" height="6" rx="1.2"/></svg>
+          <span>Shelter Desk</span>
+          <span class="nav-badge" id="navPendingBadge" hidden>0</span>
+        </button>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="saved-btn" id="headerSavedBtn" title="Show saved pets" aria-label="Show saved pets">
+          <svg viewBox="0 0 20 20" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 17s-6.5-3.9-6.5-8.4A3.6 3.6 0 0 1 10 6.1a3.6 3.6 0 0 1 6.5 2.5C16.5 13.1 10 17 10 17Z"/></svg>
+          <span class="saved-label">Saved</span>
+          <span class="saved-count" id="headerSavedCount">0</span>
+        </button>
+        <button type="button" class="btn btn-primary btn-sm hide-mobile" data-nav="publish">+ List a Pet</button>
+        <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle navigation" aria-expanded="false">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+      </div>
+    </div>
+    <!-- Mobile Drawer Nav -->
+    <div class="mobile-nav" id="mobileNav" hidden>
+      <div class="container mobile-nav-inner">
+        <button type="button" class="mobile-nav-btn is-active" data-nav="adopt">Adopt &amp; Browse</button>
+        <button type="button" class="mobile-nav-btn" data-nav="publish">Publish Pet Profile</button>
+        <button type="button" class="mobile-nav-btn" data-nav="track">Track Request Status</button>
+        <button type="button" class="mobile-nav-btn" data-nav="shelter">Shelter Desk &amp; Analytics</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- ==================== VIEW 1: ADOPT / LISTINGS ==================== -->
+    <section class="view is-active" id="view-adopt" aria-labelledby="heroTitle">
+      <!-- Editorial Split Hero -->
+      <div class="hero">
+        <div class="container hero-grid">
+          <div class="hero-copy">
+            <span class="eyebrow">
+              <span class="eyebrow-dot" aria-hidden="true"></span>
+              Verified Foster &amp; Shelter Network
+            </span>
+            <h1 id="heroTitle" class="hero-title">
+              Give every rescue a warm <em>bridge home.</em>
+            </h1>
+            <p class="hero-subtitle">
+              Discover health-checked companions, submit adoption applications in minutes, and follow every milestone from review to welcome day.
+            </p>
+
+            <form class="hero-search" id="heroSearchForm" role="search">
+              <svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><circle cx="9" cy="9" r="5.8"/><path d="m13.5 13.5 3.6 3.6"/></svg>
+              <input type="search" id="heroSearchInput" placeholder="Search breed, name, city, or trait..." aria-label="Search pets" />
+              <button type="submit" class="btn btn-primary">Find Pets</button>
+            </form>
+
+            <div class="hero-stats" id="heroStats">
+              <div class="hero-stat">
+                <strong id="statAvailable">0</strong>
+                <span>Pets Available</span>
+              </div>
+              <div class="hero-stat-divider" aria-hidden="true"></div>
+              <div class="hero-stat">
+                <strong id="statRequests">0</strong>
+                <span>Active Requests</span>
+              </div>
+              <div class="hero-stat-divider" aria-hidden="true"></div>
+              <div class="hero-stat">
+                <strong id="statAdopted">0</strong>
+                <span>Happy Adoptions</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="hero-visual">
+            <div class="hero-photo-frame">
+              <img src="assets/images/hero-pets.jpg" alt="A golden retriever and tabby cat sitting together on a warm sunlit sofa" loading="eager" />
+            </div>
+            <div class="hero-float-card">
+              <span class="hero-float-icon" aria-hidden="true">
+                <svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16.5 5.5 8 14l-4.5-4.5"/></svg>
+              </span>
+              <div>
+                <strong>Live Status Tracking</strong>
+                <span>Transparent 5-stage adoption timeline</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Browse & Multi-Facet Filters -->
+      <div class="browse-section" id="browseSection">
+        <div class="container">
+          <div class="browse-toolbar">
+            <div class="species-pills" id="speciesPills" role="group" aria-label="Filter by species">
+              <button type="button" class="pill-btn is-active" data-species="All">All Pets</button>
+              <button type="button" class="pill-btn" data-species="Dog">Dogs</button>
+              <button type="button" class="pill-btn" data-species="Cat">Cats</button>
+              <button type="button" class="pill-btn" data-species="Rabbit">Rabbits</button>
+              <button type="button" class="pill-btn" data-species="Bird">Birds</button>
+              <button type="button" class="pill-btn pill-saved" id="toolbarSavedPill" data-saved-toggle="true">
+                <svg viewBox="0 0 20 20" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M10 17s-6.5-3.9-6.5-8.4A3.6 3.6 0 0 1 10 6.1a3.6 3.6 0 0 1 6.5 2.5C16.5 13.1 10 17 10 17Z"/></svg>
+                Saved Only
+              </button>
+            </div>
+
+            <div class="toolbar-right">
+              <button type="button" class="btn btn-outline btn-sm filter-drawer-btn" id="toggleFiltersBtn" aria-expanded="false" aria-controls="filterPanel">
+                <svg viewBox="0 0 20 20" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M3 5h14M6 10h8M8.5 15h3"/></svg>
+                Filters
+              </button>
+              <label class="sort-control">
+                <span class="sr-only">Sort listings</span>
+                <select id="sortSelect" aria-label="Sort listings">
+                  <option value="newest">Sort: Newest First</option>
+                  <option value="age-asc">Age: Youngest First</option>
+                  <option value="age-desc">Age: Oldest First</option>
+                  <option value="fee-asc">Fee: Low to High</option>
+                  <option value="fee-desc">Fee: High to Low</option>
+                  <option value="name-asc">Name: A to Z</option>
+                </select>
+              </label>
+            </div>
+          </div>
+
+          <div class="browse-layout">
+            <!-- Left Filter Sidebar -->
+            <aside class="filter-panel" id="filterPanel" aria-label="Listing filters">
+              <div class="filter-panel-head">
+                <h2>Filter Listings</h2>
+                <button type="button" class="text-link" id="clearAllFiltersBtn">Reset all</button>
+              </div>
+
+              <div class="filter-group">
+                <label class="filter-label" for="filterSearch">Keyword</label>
+                <input type="search" id="filterSearch" class="input" placeholder="Name, breed, city..." />
+              </div>
+
+              <div class="filter-group">
+                <label class="filter-label" for="filterLocation">City / Location</label>
+                <select id="filterLocation" class="input">
+                  <option value="All">All locations</option>
+                </select>
+              </div>
+
+              <div class="filter-row-2">
+                <div class="filter-group">
+                  <label class="filter-label" for="filterAge">Age Group</label>
+                  <select id="filterAge" class="input">
+                    <option value="All">Any age</option>
+                    <option value="baby">Baby (&lt; 1 yr)</option>
+                    <option value="young">Young (1–2 yrs)</option>
+                    <option value="adult">Adult (3–6 yrs)</option>
+                    <option value="senior">Senior (7+ yrs)</option>
+                  </select>
+                </div>
+                <div class="filter-group">
+                  <label class="filter-label" for="filterGender">Gender</label>
+                  <select id="filterGender" class="input">
+                    <option value="All">Any</option>
+                    <option value="Male">Male</option>
+                    <option value="Female">Female</option>
+                    <option value="Pair">Bonded Pair</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="filter-row-2">
+                <div class="filter-group">
+                  <label class="filter-label" for="filterSize">Size</label>
+                  <select id="filterSize" class="input">
+                    <option value="All">Any size</option>
+                    <option value="Small">Small</option>
+                    <option value="Medium">Medium</option>
+                    <option value="Large">Large</option>
+                  </select>
+                </div>
+                <div class="filter-group">
+                  <label class="filter-label" for="filterStatus">Status</label>
+                  <select id="filterStatus" class="input">
+                    <option value="All">All statuses</option>
+                    <option value="Available">Available</option>
+                    <option value="Pending">Pending</option>
+                    <option value="Adopted">Adopted</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="filter-group">
+                <div class="range-head">
+                  <label class="filter-label" for="filterFee">Max Adoption Fee</label>
+                  <span class="range-value" id="filterFeeValue">Any</span>
+                </div>
+                <input type="range" id="filterFee" class="range-input" min="0" max="5000" step="250" value="5000" />
+                <div class="range-ticks">
+                  <span>Free (₹0)</span>
+                  <span>₹2,500</span>
+                  <span>₹5,000+</span>
+                </div>
+              </div>
+
+              <div class="filter-group">
+                <span class="filter-label">Care &amp; Compatibility</span>
+                <div class="checkbox-stack">
+                  <label class="check-item"><input type="checkbox" id="fltVaccinated" /> <span>Vaccinated</span></label>
+                  <label class="check-item"><input type="checkbox" id="fltNeutered" /> <span>Spayed / Neutered</span></label>
+                  <label class="check-item"><input type="checkbox" id="fltKids" /> <span>Good with Kids</span></label>
+                  <label class="check-item"><input type="checkbox" id="fltPets" /> <span>Good with Other Pets</span></label>
+                  <label class="check-item"><input type="checkbox" id="fltHouseTrained" /> <span>House Trained</span></label>
+                </div>
+              </div>
+
+              <button type="button" class="btn btn-outline btn-block filter-close-mobile" id="applyFiltersMobileBtn">Show Matching Pets</button>
+            </aside>
+
+            <!-- Results Grid Area -->
+            <div class="results-column">
+              <div class="results-meta-bar">
+                <p class="results-count" id="resultsCount">Showing <strong>0</strong> pets</p>
+                <div class="active-chips" id="activeFilterChips"></div>
+              </div>
+
+              <div class="pet-grid" id="petGrid" aria-live="polite"></div>
+
+              <div class="empty-state" id="petEmptyState" hidden>
+                <div class="empty-icon" aria-hidden="true">
+                  <svg viewBox="0 0 48 48" width="44" height="44" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="21" cy="21" r="11"/><path d="m29 29 10 10"/><path d="M17 21h8M21 17v8" opacity="0.4"/></svg>
+                </div>
+                <h3>No pets match those filters</h3>
+                <p>Try widening your search criteria, clearing saved-only mode, or browse all available rescues.</p>
+                <button type="button" class="btn btn-primary" id="emptyResetBtn">Reset all filters</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- How It Works Strip -->
+      <section class="how-section" aria-labelledby="howTitle">
+        <div class="container">
+          <div class="section-head-center">
+            <span class="eyebrow">Simple, Transparent Process</span>
+            <h2 id="howTitle">How PawBridge connects families</h2>
+          </div>
+          <div class="how-grid">
+            <article class="how-card">
+              <span class="how-num">01</span>
+              <h3>Browse &amp; Filter</h3>
+              <p>Compare health records, energy level, home compatibility, and adoption fees across verified rescue listings.</p>
+            </article>
+            <article class="how-card">
+              <span class="how-num">02</span>
+              <h3>Submit Request</h3>
+              <p>Share your living setup and experience in a guided 2-step form and instantly receive a unique tracking code.</p>
+            </article>
+            <article class="how-card">
+              <span class="how-num">03</span>
+              <h3>Track Every Stage</h3>
+              <p>Follow live status updates from coordinator review to Meet &amp; Greet, approval, and adoption day in one place.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+    </section>
+
+    <!-- ==================== VIEW 2: PUBLISH PET ==================== -->
+    <section class="view" id="view-publish" aria-labelledby="publishTitle">
+      <div class="container page-container">
+        <div class="page-head">
+          <div>
+            <span class="eyebrow">Listing Studio</span>
+            <h1 id="publishTitle">Publish a Pet Profile</h1>
+            <p class="page-sub">Create a complete, trustworthy listing that helps adopters find their ideal match faster.</p>
+          </div>
+          <button type="button" class="btn btn-outline" id="publishBackBtn" data-nav="adopt">← Back to Listings</button>
+        </div>
+
+        <div class="edit-banner" id="editModeBanner" hidden>
+          <div>
+            <strong>Editing existing listing:</strong> <span id="editBannerName"></span>
+          </div>
+          <button type="button" class="btn btn-outline btn-sm" id="cancelEditBtn">Cancel Edit</button>
+        </div>
+
+        <div class="publish-layout">
+          <form class="publish-form" id="publishForm" novalidate>
+            <input type="hidden" id="pubId" />
+
+            <!-- Section 1: Basic Info -->
+            <div class="form-card">
+              <div class="form-card-head">
+                <span class="step-tag">1</span>
+                <div>
+                  <h2>Basic Information</h2>
+                  <p>Essential details shown across cards and search filters.</p>
+                </div>
+              </div>
+              <div class="form-grid-2">
+                <div class="field">
+                  <label for="pubName">Pet Name <span class="req">*</span></label>
+                  <input type="text" id="pubName" class="input" placeholder="e.g., Buddy" required maxlength="40" />
+                  <span class="field-error" id="errPubName"></span>
+                </div>
+                <div class="field">
+                  <label for="pubSpecies">Species <span class="req">*</span></label>
+                  <select id="pubSpecies" class="input" required>
+                    <option value="Dog">Dog</option>
+                    <option value="Cat">Cat</option>
+                    <option value="Rabbit">Rabbit</option>
+                    <option value="Bird">Bird</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="pubBreed">Breed / Mix <span class="req">*</span></label>
+                  <input type="text" id="pubBreed" class="input" placeholder="e.g., Indian Pariah Mix" required maxlength="55" />
+                  <span class="field-error" id="errPubBreed"></span>
+                </div>
+                <div class="field-split">
+                  <div class="field">
+                    <label for="pubAgeValue">Age <span class="req">*</span></label>
+                    <input type="number" id="pubAgeValue" class="input" min="1" max="30" value="1" required />
+                  </div>
+                  <div class="field">
+                    <label for="pubAgeUnit">Unit</label>
+                    <select id="pubAgeUnit" class="input">
+                      <option value="months">Months</option>
+                      <option value="years" selected>Years</option>
+                    </select>
+                  </div>
+                </div>
+                <div class="field">
+                  <label for="pubGender">Gender</label>
+                  <select id="pubGender" class="input">
+                    <option value="Female">Female</option>
+                    <option value="Male">Male</option>
+                    <option value="Pair">Bonded Pair</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="pubSize">Size</label>
+                  <select id="pubSize" class="input">
+                    <option value="Small">Small</option>
+                    <option value="Medium" selected>Medium</option>
+                    <option value="Large">Large</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="pubColor">Coat / Color</label>
+                  <input type="text" id="pubColor" class="input" placeholder="e.g., Golden &amp; White" maxlength="40" />
+                </div>
+                <div class="field">
+                  <label for="pubEnergy">Energy Level</label>
+                  <select id="pubEnergy" class="input">
+                    <option value="Calm">Calm &amp; Relaxed</option>
+                    <option value="Moderate" selected>Moderate &amp; Balanced</option>
+                    <option value="High">Active &amp; Playful</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+
+            <!-- Section 2: Photo -->
+            <div class="form-card">
+              <div class="form-card-head">
+                <span class="step-tag">2</span>
+                <div>
+                  <h2>Profile Photo</h2>
+                  <p>Upload a clear photo (auto-compressed for instant storage), paste an image URL, or choose a studio sample.</p>
+                </div>
+              </div>
+
+              <div class="dropzone" id="photoDropzone" tabindex="0" role="button" aria-label="Upload pet photo">
+                <input type="file" id="pubPhotoFile" accept="image/*" hidden />
+                <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="2"/><path d="m21 16-5-5-6 6-2-2-5 5"/></svg>
+                <p><strong>Click to upload</strong> or drag and drop a photo here</p>
+                <span>PNG, JPG or WebP — automatically resized and saved locally</span>
+              </div>
+
+              <div class="field" style="margin-top: 14px;">
+                <label for="pubPhotoUrl">Or paste image URL</label>
+                <input type="url" id="pubPhotoUrl" class="input" placeholder="https://... or leave blank for selected sample" />
+              </div>
+
+              <div class="sample-picker">
+                <span class="sample-picker-label">Quick sample portraits:</span>
+                <div class="sample-thumbs" id="sampleThumbs"></div>
+              </div>
+            </div>
+
+            <!-- Section 3: Location, Fee & Health -->
+            <div class="form-card">
+              <div class="form-card-head">
+                <span class="step-tag">3</span>
+                <div>
+                  <h2>Health, Fee &amp; Shelter Contact</h2>
+                  <p>Transparent medical and contact info builds immediate adopter trust.</p>
+                </div>
+              </div>
+              <div class="form-grid-2">
+                <div class="field">
+                  <label for="pubLocation">City / Area <span class="req">*</span></label>
+                  <input type="text" id="pubLocation" class="input" placeholder="e.g., Bengaluru, KA" required maxlength="50" />
+                  <span class="field-error" id="errPubLocation"></span>
+                </div>
+                <div class="field">
+                  <label for="pubFee">Adoption Fee (₹)</label>
+                  <input type="number" id="pubFee" class="input" min="0" max="50000" step="100" value="1500" />
+                  <span class="field-hint">Enter 0 for free adoption.</span>
+                </div>
+                <div class="field">
+                  <label for="pubShelter">Shelter / Foster Name <span class="req">*</span></label>
+                  <input type="text" id="pubShelter" class="input" placeholder="e.g., Indiranagar Foster Collective" required maxlength="60" />
+                  <span class="field-error" id="errPubShelter"></span>
+                </div>
+                <div class="field">
+                  <label for="pubEmail">Contact Email <span class="req">*</span></label>
+                  <input type="email" id="pubEmail" class="input" placeholder="foster@pawbridge.org" required />
+                  <span class="field-error" id="errPubEmail"></span>
+                </div>
+                <div class="field">
+                  <label for="pubPhone">Contact Phone</label>
+                  <input type="tel" id="pubPhone" class="input" placeholder="+91 98765 43210" maxlength="20" />
+                </div>
+                <div class="field">
+                  <label for="pubStatus">Listing Status</label>
+                  <select id="pubStatus" class="input">
+                    <option value="Available" selected>Available</option>
+                    <option value="Pending">Pending Review</option>
+                    <option value="Adopted">Adopted</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="health-grid">
+                <label class="chip-check"><input type="checkbox" id="pubVaccinated" checked /> <span>Vaccinated</span></label>
+                <label class="chip-check"><input type="checkbox" id="pubNeutered" /> <span>Spayed / Neutered</span></label>
+                <label class="chip-check"><input type="checkbox" id="pubMicrochipped" /> <span>Microchipped</span></label>
+                <label class="chip-check"><input type="checkbox" id="pubKids" checked /> <span>Good with Kids</span></label>
+                <label class="chip-check"><input type="checkbox" id="pubPets" /> <span>Good with Pets</span></label>
+                <label class="chip-check"><input type="checkbox" id="pubHouseTrained" /> <span>House Trained</span></label>
+                <label class="chip-check chip-check-warn"><input type="checkbox" id="pubUrgent" /> <span>Urgent Foster Needed</span></label>
+              </div>
+            </div>
+
+            <!-- Section 4: Personality & Story -->
+            <div class="form-card">
+              <div class="form-card-head">
+                <span class="step-tag">4</span>
+                <div>
+                  <h2>Personality &amp; Rescue Story</h2>
+                  <p>Help future families picture life with this pet.</p>
+                </div>
+              </div>
+              <div class="field">
+                <label for="pubTraits">Personality Traits <span class="field-hint-inline">(comma separated, up to 5)</span></label>
+                <input type="text" id="pubTraits" class="input" placeholder="e.g., Affectionate, Crate trained, Gentle on leash, Loves naps" />
+              </div>
+              <div class="field" style="margin-top: 14px;">
+                <label for="pubDescription">Bio &amp; Rescue Story <span class="req">*</span></label>
+                <textarea id="pubDescription" class="input textarea" rows="4" placeholder="Share how this pet was rescued, their daily routine, favorite toys, and the ideal home for them..." required maxlength="800"></textarea>
+                <div class="textarea-meta">
+                  <span class="field-error" id="errPubDescription"></span>
+                  <span class="char-count" id="pubDescCount">0 / 800</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="publish-actions">
+              <button type="submit" class="btn btn-primary btn-lg" id="publishSubmitBtn">Publish Pet Profile</button>
+              <button type="button" class="btn btn-outline btn-lg" id="publishResetBtn">Clear Form</button>
+            </div>
+          </form>
+
+          <!-- Sticky Live Preview -->
+          <aside class="publish-preview-col" aria-label="Live listing preview">
+            <div class="preview-sticky">
+              <div class="preview-label">
+                <span class="live-dot" aria-hidden="true"></span>
+                Live Card Preview
+              </div>
+              <div id="livePreviewCard"></div>
+
+              <div class="checklist-card">
+                <h3>Publishing Checklist</h3>
+                <ul class="pub-checklist" id="pubChecklist">
+                  <li data-check="name">Name &amp; breed entered</li>
+                  <li data-check="photo">Profile photo selected</li>
+                  <li data-check="contact">Location &amp; valid email</li>
+                  <li data-check="story">Rescue story (30+ chars)</li>
+                </ul>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 3: TRACK REQUEST ==================== -->
+    <section class="view" id="view-track" aria-labelledby="trackTitle">
+      <div class="container page-container">
+        <div class="page-head">
+          <div>
+            <span class="eyebrow">Real-Time Application Tracker</span>
+            <h1 id="trackTitle">Track Adoption Request Status</h1>
+            <p class="page-sub">Enter your tracking ID or email to view live milestones, coordinator notes, and next steps.</p>
+          </div>
+          <button type="button" class="btn btn-primary" data-nav="adopt">Browse More Pets</button>
+        </div>
+
+        <div class="tracker-search-card">
+          <form class="tracker-search-form" id="trackLookupForm">
+            <div class="tracker-input-wrap">
+              <svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><circle cx="9" cy="9" r="5.8"/><path d="m13.5 13.5 3.6 3.6"/></svg>
+              <input type="text" id="trackLookupInput" placeholder="Enter Tracking ID (e.g. PAW-2026-1042) or Applicant Email" aria-label="Tracking ID or email" />
+            </div>
+            <button type="submit" class="btn btn-primary btn-lg">Track Status</button>
+          </form>
+          <div class="demo-ids" id="demoTrackingChips">
+            <span class="demo-label">Try sample requests:</span>
+          </div>
+        </div>
+
+        <!-- Selected Request Live Detail -->
+        <div id="trackResultArea"></div>
+
+        <!-- All Requests Directory -->
+        <div class="all-requests-card">
+          <div class="card-head-row">
+            <div>
+              <h2>Submitted Applications</h2>
+              <p class="muted-text">Click any application row to inspect its live progress timeline.</p>
+            </div>
+            <div class="status-filter-tabs" id="trackStatusTabs" role="group" aria-label="Filter applications by status">
+              <button type="button" class="mini-tab is-active" data-req-status="All">All</button>
+              <button type="button" class="mini-tab" data-req-status="Submitted">Submitted</button>
+              <button type="button" class="mini-tab" data-req-status="Under Review">Under Review</button>
+              <button type="button" class="mini-tab" data-req-status="Meet & Greet">Meet &amp; Greet</button>
+              <button type="button" class="mini-tab" data-req-status="Approved">Approved</button>
+              <button type="button" class="mini-tab" data-req-status="Adopted">Adopted</button>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table class="data-table" id="trackRequestsTable">
+              <thead>
+                <tr>
+                  <th>Tracking ID</th>
+                  <th>Pet</th>
+                  <th>Applicant</th>
+                  <th>Submitted</th>
+                  <th>Status</th>
+                  <th class="ta-right">Action</th>
+                </tr>
+              </thead>
+              <tbody id="trackRequestsBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 4: SHELTER DESK ==================== -->
+    <section class="view" id="view-shelter" aria-labelledby="shelterTitle">
+      <div class="container page-container">
+        <div class="page-head">
+          <div>
+            <span class="eyebrow">Coordinator Workspace</span>
+            <h1 id="shelterTitle">Shelter Desk &amp; Analytics</h1>
+            <p class="page-sub">Review incoming adoption requests, advance statuses live, manage listings, and export portal data.</p>
+          </div>
+          <div class="head-actions">
+            <button type="button" class="btn btn-primary" data-nav="publish">+ Publish New Pet</button>
+          </div>
+        </div>
+
+        <!-- KPI Strip -->
+        <div class="kpi-grid" id="shelterKpis"></div>
+
+        <!-- Analytics Charts -->
+        <div class="charts-grid">
+          <div class="chart-card">
+            <div class="chart-head">
+              <h2>Adoption Request Funnel</h2>
+              <span class="muted-text">Live status breakdown</span>
+            </div>
+            <div id="chartStatusBars" class="chart-body"></div>
+          </div>
+          <div class="chart-card">
+            <div class="chart-head">
+              <h2>Listings by Species</h2>
+              <span class="muted-text">Published catalog mix</span>
+            </div>
+            <div id="chartSpeciesDonut" class="chart-body chart-donut-wrap"></div>
+          </div>
+        </div>
+
+        <!-- Desk Sub-tabs -->
+        <div class="desk-panel">
+          <div class="desk-tabs" role="tablist" aria-label="Shelter management sections">
+            <button type="button" class="desk-tab is-active" role="tab" aria-selected="true" data-desk-tab="requests">
+              Adoption Requests <span class="tab-pill" id="deskReqCount">0</span>
+            </button>
+            <button type="button" class="desk-tab" role="tab" aria-selected="false" data-desk-tab="listings">
+              Manage Listings <span class="tab-pill" id="deskListCount">0</span>
+            </button>
+            <button type="button" class="desk-tab" role="tab" aria-selected="false" data-desk-tab="data">
+              Data &amp; Backup
+            </button>
+          </div>
+
+          <!-- Tab: Requests -->
+          <div class="desk-tab-pane is-active" id="desk-pane-requests">
+            <div class="desk-toolbar">
+              <input type="search" id="deskReqSearch" class="input desk-search" placeholder="Search applicant, ID, email, or pet..." />
+              <select id="deskReqStatusFilter" class="input desk-select">
+                <option value="All">All statuses</option>
+                <option value="Submitted">Submitted</option>
+                <option value="Under Review">Under Review</option>
+                <option value="Meet & Greet">Meet &amp; Greet</option>
+                <option value="Approved">Approved</option>
+                <option value="Adopted">Adopted</option>
+                <option value="Rejected">Rejected</option>
+                <option value="Withdrawn">Withdrawn</option>
+              </select>
+            </div>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>ID</th>
+                    <th>Pet</th>
+                    <th>Applicant &amp; Home</th>
+                    <th>Updated</th>
+                    <th>Status</th>
+                    <th class="ta-right">Manage</th>
+                  </tr>
+                </thead>
+                <tbody id="deskRequestsBody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Tab: Listings -->
+          <div class="desk-tab-pane" id="desk-pane-listings" hidden>
+            <div class="desk-toolbar">
+              <input type="search" id="deskListSearch" class="input desk-search" placeholder="Search pet name, breed, or city..." />
+              <select id="deskListStatusFilter" class="input desk-select">
+                <option value="All">All statuses</option>
+                <option value="Available">Available</option>
+                <option value="Pending">Pending</option>
+                <option value="Adopted">Adopted</option>
+              </select>
+            </div>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Pet Profile</th>
+                    <th>Location</th>
+                    <th>Fee</th>
+                    <th>Requests</th>
+                    <th>Status</th>
+                    <th class="ta-right">Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="deskListingsBody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Tab: Data & Backup -->
+          <div class="desk-tab-pane" id="desk-pane-data" hidden>
+            <div class="backup-grid">
+              <div class="backup-card">
+                <h3>Export JSON Backup</h3>
+                <p>Download all published pets, adoption requests, timelines, and saved favorites as a portable JSON snapshot.</p>
+                <button type="button" class="btn btn-outline" id="exportJsonBtn">Download JSON Snapshot</button>
+              </div>
+              <div class="backup-card">
+                <h3>Export Requests CSV</h3>
+                <p>Generate a spreadsheet-ready CSV report of all adoption applications and current review statuses.</p>
+                <button type="button" class="btn btn-outline" id="exportCsvBtn">Download CSV Report</button>
+              </div>
+              <div class="backup-card">
+                <h3>Import JSON Backup</h3>
+                <p>Restore portal state from a previously exported PawBridge backup file.</p>
+                <label class="btn btn-outline" for="importJsonInput" style="cursor:pointer;">Choose Backup File</label>
+                <input type="file" id="importJsonInput" accept="application/json" hidden />
+              </div>
+              <div class="backup-card backup-card-danger">
+                <h3>Reset Demo Data</h3>
+                <p>Restore the original 6 curated rescue profiles and 5 realistic sample adoption requests.</p>
+                <button type="button" class="btn btn-danger-outline" id="resetDemoBtn">Reset to Default Seed</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <span class="brand-name">PawBridge</span>
+        <p>Connecting rescued pets with verified loving homes through transparent publishing, matching, and live adoption tracking.</p>
+      </div>
+      <div class="footer-links">
+        <div>
+          <h4>Portal</h4>
+          <button type="button" data-nav="adopt">Browse Listings</button>
+          <button type="button" data-nav="publish">Publish a Pet</button>
+          <button type="button" data-nav="track">Track Request</button>
+          <button type="button" data-nav="shelter">Shelter Desk</button>
+        </div>
+        <div>
+          <h4>Architecture</h4>
+          <span>Zero-dependency HTML5 / CSS3 / JS</span>
+          <span>LocalStorage Repository Layer</span>
+          <span>Client-side Image Compression</span>
+          <span>Offline-ready Local Assets</span>
+        </div>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <span>PawBridge Pet Adoption Listing Portal · Portfolio &amp; Placement Project</span>
+      <span>Built with accessibility, responsive grids &amp; real workflow state.</span>
+    </div>
+  </footer>
+
+  <!-- ==================== MODALS ==================== -->
+  <!-- Pet Profile Detail Modal -->
+  <div class="modal-backdrop" id="petDetailModal" hidden role="dialog" aria-modal="true" aria-labelledby="detailModalTitle">
+    <div class="modal modal-lg">
+      <button type="button" class="modal-close" data-close-modal="petDetailModal" aria-label="Close pet profile">&times;</button>
+      <div id="petDetailContent"></div>
+    </div>
+  </div>
+
+  <!-- Adoption Request Modal (2-Step Wizard) -->
+  <div class="modal-backdrop" id="adoptModal" hidden role="dialog" aria-modal="true" aria-labelledby="adoptModalTitle">
+    <div class="modal modal-md">
+      <button type="button" class="modal-close" data-close-modal="adoptModal" aria-label="Close adoption form">&times;</button>
+      <div id="adoptModalContent"></div>
+    </div>
+  </div>
+
+  <!-- Shelter Review Modal -->
+  <div class="modal-backdrop" id="reviewModal" hidden role="dialog" aria-modal="true" aria-labelledby="reviewModalTitle">
+    <div class="modal modal-md">
+      <button type="button" class="modal-close" data-close-modal="reviewModal" aria-label="Close review dialog">&times;</button>
+      <div id="reviewModalContent"></div>
+    </div>
+  </div>
+
+  <!-- Confirmation Modal -->
+  <div class="modal-backdrop" id="confirmModal" hidden role="dialog" aria-modal="true" aria-labelledby="confirmTitle">
+    <div class="modal modal-sm">
+      <div class="confirm-body">
+        <h3 id="confirmTitle">Confirm Action</h3>
+        <p id="confirmMessage">Are you sure?</p>
+        <div class="confirm-actions">
+          <button type="button" class="btn btn-outline" id="confirmCancelBtn">Cancel</button>
+          <button type="button" class="btn btn-primary" id="confirmOkBtn">Confirm</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div class="toast-container" id="toastContainer" aria-live="polite" aria-atomic="true"></div>
+
+  <!-- Ordered classic scripts so app works identically over file:// and http:// -->
+  <script src="js/data.js"></script>
+  <script src="js/utils.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/renderers.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
